@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Dependencies: none](https://img.shields.io/badge/Dependencies-none-brightgreen.svg)](#quick-start-free-local)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Vercel-black.svg)](https://clauseguard-bay-xi.vercel.app)
 
 **Know the risk before you sign.** ClauseGuard is a SaaS-style, multi-agent
 contract risk copilot for freelancers, startups, and legal operations teams.
@@ -14,6 +15,8 @@ agent, the **Negotiation Impact Simulator**, answers the question other
 review tools leave open: *what is each fix actually worth?*
 
 > ClauseGuard is a contract review aid, not legal advice.
+
+**Live demo:** https://clauseguard-bay-xi.vercel.app — sign in with the demo account `demo@clauseguard.app` / `demo12345`, load the sample contract, and run the multi-agent review.
 
 ## Why this exists
 
