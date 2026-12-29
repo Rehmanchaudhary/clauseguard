@@ -1,0 +1,1 @@
+# ClauseGuard has zero runtime dependencies (Python standard library only).
