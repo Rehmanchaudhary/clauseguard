@@ -2,6 +2,7 @@ import pathlib, sys, tempfile, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from clauseguard.core import analyze, simulate_negotiation
 from clauseguard.store import Store, hash_password
+from clauseguard.ui import PAGE
 
 SAMPLE = pathlib.Path(__file__).resolve().parents[1].joinpath(
     "examples/sample-contract.txt").read_text()
@@ -109,6 +110,28 @@ class StoreTests(unittest.TestCase):
         _, u1 = self.store.login("a@b.com", "password123"); _, u2 = self.store.login("c@d.com", "password123")
         self.store.save_analysis(u1, "mine", analyze(SAMPLE).to_dict())
         self.assertEqual(len(self.store.list_analyses(u2["id"])), 0)
+
+class UiTests(unittest.TestCase):
+    def test_premium_sections_present(self):
+        for marker in ("Know the risk", "The agent pipeline",
+                       "Negotiation Impact Simulator", "Pricing",
+                       "Most popular", "ClauseGuard Workspace",
+                       "Recent analyses", "Severity breakdown",
+                       "Negotiation playbook", "not legal advice"):
+            self.assertIn(marker, PAGE)
+    def test_pricing_matches_plan_limits(self):
+        for marker in ("5 analyses per month", "200 analyses per month",
+                       "2,000 analyses per month"):
+            self.assertIn(marker, PAGE)
+    def test_no_external_assets(self):
+        # Zero-dependency/offline promise: no CDN scripts, fonts or images.
+        self.assertNotIn("http://", PAGE)
+        self.assertNotIn("https://", PAGE)
+        self.assertNotIn("<img", PAGE)
+    def test_user_content_is_escaped_in_render(self):
+        self.assertIn("const esc =", PAGE)
+        self.assertIn("esc(a.title)", PAGE)
+        self.assertIn("esc(f.evidence)", PAGE)
 
 if __name__ == "__main__":
     unittest.main()
